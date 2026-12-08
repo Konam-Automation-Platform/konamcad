@@ -6,6 +6,10 @@ on:
     paths:
       - 'src/Gui/Icons/*.svg'
       - 'src/Gui/Application.cpp'
+      - 'package/bundle/linux/create_bundle.sh'
+      - 'package/bundle/osx/Info.plist.template'
+      - 'package/WindowsInstaller/include/declarations.nsh'
+      - 'package/WindowsInstaller/include/gui.nsh'
       - 'src/Gui/Icons/resource.qrc'
       - 'src/XDGData/org.freecad.FreeCAD.desktop'
       - 'package/WindowsInstaller/Settings.nsh'
@@ -67,6 +71,27 @@ jobs:
               if identity not in app_source:
                   raise SystemExit(f"Missing KonamCAD application identity: {identity}")
           print("KonamCAD desktop application identity is configured.")
+
+          linux_bundle = pathlib.Path("package/bundle/linux/create_bundle.sh").read_text(encoding="utf-8")
+          linux_checks = (
+              "Name=KonamCAD",
+              "cp ../../../src/Gui/Icons/freecad.svg AppDir/org.freecad.FreeCAD.svg",
+              'version_name="KonamCAD_${BUILD_TAG}-Linux-$(uname -m)"',
+              "gh-releases-zsync|Konam-Automation-Platform|konamcad|",
+          )
+          for check in linux_checks:
+              if check not in linux_bundle:
+                  raise SystemExit(f"Missing Linux KonamCAD branding: {check}")
+
+          mac_plist = pathlib.Path("package/bundle/osx/Info.plist.template").read_text(encoding="utf-8")
+          if "org.konamcad.KonamCAD" not in mac_plist:
+              raise SystemExit("Missing KonamCAD macOS bundle identifier")
+
+          installer = pathlib.Path("package/WindowsInstaller/include/declarations.nsh").read_text(encoding="utf-8")
+          installer_ui = pathlib.Path("package/WindowsInstaller/include/gui.nsh").read_text(encoding="utf-8")
+          if '!define APP_BRAND_NAME "KonamCAD"' not in installer or 'Name "${APP_BRAND_NAME} ${APP_VERSION}"' not in installer_ui:
+              raise SystemExit("Missing KonamCAD Windows installer display identity")
+          print("KonamCAD Linux, macOS and Windows package branding is configured.")
 
           desktop = pathlib.Path("src/XDGData/org.freecad.FreeCAD.desktop").read_text(encoding="utf-8")
           if "Name=KonamCAD" not in desktop:
