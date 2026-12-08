@@ -16,8 +16,8 @@ TEXTDOMAINDIR="${HERE}/locale"
 # @param 1 Error message to display.
 # @param 2 Exit code to use.
 requirements_not_met() {
-    TITLE=$"FreeCAD launch error"
-    NOTMET=$"FreeCAD cannot run because the following requirements are not met:"
+    TITLE=$"KonamCAD launch error"
+    NOTMET=$"KonamCAD cannot run because the following requirements are not met:"
     TEXT="${NOTMET}"$'\n'"${1}"
     ICON_PATH="${HERE}/launch-error.svg"
     echo "${TEXT}" >&2
@@ -29,7 +29,7 @@ requirements_not_met() {
         elif command -v kdialog >/dev/null 2>&1; then
             kdialog --error "${TEXT}" --title "${TITLE}"
         elif command -v notify-send >/dev/null 2>&1; then
-            notify-send -u normal -a FreeCAD -n "${HERE}/org.freecad.FreeCAD.svg" -i "${ICON_PATH}" "${TITLE}" "${TEXT}"
+            notify-send -u normal -a KonamCAD -n "${HERE}/org.freecad.FreeCAD.svg" -i "${ICON_PATH}" "${TITLE}" "${TEXT}"
         elif command -v gxmessage >/dev/null 2>&1; then
             gxmessage "${TEXT}"
         elif command -v xmessage >/dev/null 2>&1; then
