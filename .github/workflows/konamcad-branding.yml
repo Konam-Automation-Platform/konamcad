@@ -7,12 +7,20 @@ on:
       - 'src/Gui/Icons/*.svg'
       - 'src/Gui/Application.cpp'
       - 'src/Gui/Icons/resource.qrc'
+      - 'src/XDGData/org.freecad.FreeCAD.desktop'
+      - 'package/WindowsInstaller/Settings.nsh'
+      - 'package/bundle/osx/create_bundle.sh'
+      - 'package/bundle/linux/AppDir/AppRun'
       - 'BRANDING.md'
       - '.github/workflows/konamcad-branding.yml'
   pull_request:
     paths:
       - 'src/Gui/Icons/*.svg'
       - 'src/Gui/Icons/resource.qrc'
+      - 'src/XDGData/org.freecad.FreeCAD.desktop'
+      - 'package/WindowsInstaller/Settings.nsh'
+      - 'package/bundle/osx/create_bundle.sh'
+      - 'package/bundle/linux/AppDir/AppRun'
       - 'BRANDING.md'
       - '.github/workflows/konamcad-branding.yml'
 
@@ -59,4 +67,30 @@ jobs:
               if identity not in app_source:
                   raise SystemExit(f"Missing KonamCAD application identity: {identity}")
           print("KonamCAD desktop application identity is configured.")
+
+          desktop = pathlib.Path("src/XDGData/org.freecad.FreeCAD.desktop").read_text(encoding="utf-8")
+          if "Name=KonamCAD" not in desktop:
+              raise SystemExit("Linux desktop entry is not branded KonamCAD.")
+          if "Exec=FreeCAD " not in desktop:
+              raise SystemExit("Linux desktop launcher compatibility entry changed unexpectedly.")
+          print("Linux desktop display name is KonamCAD; launcher compatibility is preserved.")
+
+          installer = pathlib.Path("package/WindowsInstaller/Settings.nsh").read_text(encoding="utf-8")
+          if 'ExeFile "KonamCAD_' not in installer:
+              raise SystemExit("Windows installer output filename is not branded KonamCAD.")
+          print("Windows installer output filename is branded KonamCAD.")
+
+          macos = pathlib.Path("package/bundle/osx/create_bundle.sh").read_text(encoding="utf-8")
+          if 'application_menu_name="KonamCAD"' not in macos or 'dmgbuild -s dmg_settings.py "KonamCAD"' not in macos:
+              raise SystemExit("macOS bundle or disk image display identity is not KonamCAD.")
+          if 'FreeCAD.app/Contents/MacOS/FreeCAD' not in macos:
+              raise SystemExit("macOS launcher compatibility path changed unexpectedly.")
+          print("macOS display identity is KonamCAD; executable compatibility is preserved.")
+
+          apprun = pathlib.Path("package/bundle/linux/AppDir/AppRun").read_text(encoding="utf-8")
+          if 'TITLE=$"KonamCAD launch error"' not in apprun or 'NOTMET=$"KonamCAD cannot run because' not in apprun:
+              raise SystemExit("Linux AppImage launch error identity is not KonamCAD.")
+          if 'MAIN="${HERE}/usr/bin/freecad"' not in apprun:
+              raise SystemExit("Linux AppImage executable compatibility path changed unexpectedly.")
+          print("Linux AppImage user-facing launch messages are branded KonamCAD.")
           PY
