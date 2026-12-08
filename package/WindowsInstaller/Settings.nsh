@@ -51,7 +51,7 @@ These typically need to be modified for each FreeCAD release
 # Typical names for the release are "FreeCAD-020-Installer-1.exe" etc.
 
 !ifndef ExeFile
-    !define ExeFile "${APP_NAME}_${APP_VERSION_MAJOR}.${APP_VERSION_MINOR}.${APP_VERSION_PATCH}${APP_VERSION_EMERGENCY}-Windows-x86_64-installer-${APP_VERSION_BUILD}.exe"
+    !define ExeFile "KonamCAD_${APP_VERSION_MAJOR}.${APP_VERSION_MINOR}.${APP_VERSION_PATCH}${APP_VERSION_EMERGENCY}-Windows-x86_64-installer-${APP_VERSION_BUILD}.exe"
 !endif
 
 #--------------------------------
