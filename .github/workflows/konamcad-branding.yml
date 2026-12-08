@@ -13,6 +13,8 @@ on:
       - 'src/Gui/Icons/resource.qrc'
       - 'src/XDGData/org.freecad.FreeCAD.desktop'
       - 'package/WindowsInstaller/Settings.nsh'
+      - 'package/WindowsInstaller/include/declarations.nsh'
+      - 'package/WindowsInstaller/include/gui.nsh'
       - 'package/bundle/osx/create_bundle.sh'
       - 'package/bundle/linux/AppDir/AppRun'
       - 'BRANDING.md'
@@ -74,7 +76,7 @@ jobs:
 
           linux_bundle = pathlib.Path("package/bundle/linux/create_bundle.sh").read_text(encoding="utf-8")
           linux_checks = (
-              "Name=KonamCAD",
+              "^Name=/s/FreeCAD/KonamCAD/g",
               "cp ../../../src/Gui/Icons/freecad.svg AppDir/org.freecad.FreeCAD.svg",
               'version_name="KonamCAD_${BUILD_TAG}-Linux-$(uname -m)"',
               "gh-releases-zsync|Konam-Automation-Platform|konamcad|",
