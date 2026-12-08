@@ -83,7 +83,7 @@ cp build/FreeCAD FreeCAD.app/Contents/MacOS/FreeCAD
 # Add deployment target suffix to artifact name (e.g., "-macOS11" or "-macOS15")
 deploy_target="${MACOS_DEPLOYMENT_TARGET:-11.0}"
 version_name="FreeCAD_${BUILD_TAG}-macOS${deploy_target%%.*}-$(uname -m)"
-application_menu_name="FreeCAD_${BUILD_TAG}"
+application_menu_name="KonamCAD"
 
 echo -e "\################"
 echo -e "version_name:  ${version_name}"
@@ -158,7 +158,7 @@ else
     codesign --force --sign - FreeCAD.app
 
     # create the dmg
-    dmgbuild -s dmg_settings.py "FreeCAD" "${version_name}.dmg"
+    dmgbuild -s dmg_settings.py "KonamCAD" "${version_name}.dmg"
 fi
 
 if [[ "${UPLOAD_RELEASE}" == "true" ]]; then
