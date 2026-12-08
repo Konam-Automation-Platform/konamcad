@@ -1,12 +1,12 @@
 [Desktop Entry]
-Name=FreeCAD
-Comment=Feature based Parametric Modeler
+Name=KonamCAD
+Comment=KonamCAD — feature-based parametric 3D CAD modeler
 Comment[de]=Feature-basierter parametrischer Modellierer
 Comment[es]=Modelador paramétrico basado en operaciones
 Comment[ko]=형상 기반 파라메트릭 모델링 도구
 Comment[pl]=Modeler parametryczny oparty na cechach
 Comment[ru]=Система автоматизированного проектирования
-GenericName=CAD Application
+GenericName=KonamCAD CAD Application
 GenericName[de]=CAD-Anwendung
 GenericName[es]=Aplicación CAD
 GenericName[ko]=CAD 응용프로그램
