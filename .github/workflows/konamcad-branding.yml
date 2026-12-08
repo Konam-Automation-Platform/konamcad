@@ -5,6 +5,7 @@ on:
     branches: [konam/branding-foundation]
     paths:
       - 'src/Gui/Icons/*.svg'
+      - 'src/Gui/Application.cpp'
       - 'src/Gui/Icons/resource.qrc'
       - 'BRANDING.md'
       - '.github/workflows/konamcad-branding.yml'
@@ -47,4 +48,15 @@ jobs:
               if name not in registered:
                   raise SystemExit(f"Missing Qt resource registration: {name}")
           print("All KonamCAD branding resources are registered.")
+
+          app_source = pathlib.Path("src/Gui/Application.cpp").read_text(encoding="utf-8")
+          required_identity = (
+              'QApplication::setApplicationName(QStringLiteral("KonamCAD"));',
+              'QApplication::setApplicationDisplayName(QStringLiteral("KonamCAD"));',
+              'QApplication::setOrganizationName(QStringLiteral("Konam Automation Platform"));',
+          )
+          for identity in required_identity:
+              if identity not in app_source:
+                  raise SystemExit(f"Missing KonamCAD application identity: {identity}")
+          print("KonamCAD desktop application identity is configured.")
           PY
