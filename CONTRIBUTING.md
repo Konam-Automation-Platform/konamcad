@@ -102,7 +102,7 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 ## 7. Branches and Releases
 
 1. The project SHALL have one branch (“main”) that always holds the latest in-progress version and SHOULD always build.
-2. The project SHALL NOT use topic branches for any reason. Personal forks MAY use topic branches.
+2. KonamCAD SHALL use short-lived topic branches for proposed changes and SHALL submit substantive changes through pull requests. Keep main buildable and avoid direct commits to main.
 3. On the scheduled branch date, a Maintainer SHALL create `releases/FreeCAD-YY-N` from `main` in the FreeCAD application repository,
    then advance `main` to the next development version.
 4. For each stable or patch release in the series, a Maintainer SHALL tag the final version commit on that release branch.
