@@ -51,6 +51,20 @@ cd konamcad
 
 The build system is inherited from FreeCAD. Consult the [upstream build handbook](https://www.freecad.org/dev/setup/build/) for platform dependencies and build instructions. Build configuration, packaging, and runtime branding are still being validated for KonamCAD; a successful upstream FreeCAD build guide does not by itself establish that an official KonamCAD installer is available.
 
+## Distribution channels
+
+The approved distribution strategy covers:
+
+- **GitHub Releases** as the canonical source for Windows, macOS, and Linux release artifacts.
+- **Softonic** for Windows and macOS.
+- **Microsoft Store** for Windows.
+- **Flathub** and **Snap Store** for Linux.
+- **APKPure** is reserved for a possible future Android edition; no Android release is currently in scope.
+
+All marketplace packages must trace back to an approved KonamCAD release tag and pass release validation. Public releases and marketplace submissions require explicit owner approval; CI success alone does not authorize publication.
+
+See [Distribution Strategy](docs/distribution-strategy.md) for the channel matrix, integrity requirements, governance, and rollout sequence.
+
 ## Downloads
 
 There are currently no official KonamCAD release binaries published. When release packages are ready, they will be published on the [KonamCAD GitHub Releases page](https://github.com/Konam-Automation-Platform/konamcad/releases).
