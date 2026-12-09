@@ -32,8 +32,9 @@ sed -i '1s|.*|#!/usr/bin/env python|' ${conda_env}/bin/pip
 
 echo -e "\nCopying Icon and Desktop file"
 cp ${conda_env}/share/applications/org.freecad.FreeCAD.desktop AppDir/
-sed -i 's/Exec=FreeCAD/Exec=AppRun/g' AppDir/org.freecad.FreeCAD.desktop
-cp ${conda_env}/share/icons/hicolor/scalable/apps/org.freecad.FreeCAD.svg AppDir/
+sed -i 's/Exec=FreeCAD/Exec=AppRun/g; /^Name=/s/FreeCAD/KonamCAD/g; /^GenericName=/s/FreeCAD/KonamCAD/g' AppDir/org.freecad.FreeCAD.desktop
+# Keep the upstream desktop-file ID for compatibility, but ship KonamCAD artwork.
+cp ../../../src/Gui/Icons/freecad.svg AppDir/org.freecad.FreeCAD.svg
 
 # Remove __pycache__ folders and .pyc files
 find . -path "*/__pycache__/*" -delete
@@ -96,7 +97,7 @@ rm -rf ${conda_env}/x86_64-conda-linux-gnu
 find . -name "*.h" -type f -delete
 find . -name "*.cmake" -type f -delete
 
-version_name="FreeCAD_${BUILD_TAG}-Linux-$(uname -m)"
+version_name="KonamCAD_${BUILD_TAG}-Linux-$(uname -m)"
 
 echo -e "\################"
 echo -e "version_name:  ${version_name}"
@@ -150,14 +151,14 @@ export VERSION="${BUILD_TAG}"
   --comp zstd \
   --mksquashfs-opt -Xcompression-level \
   --mksquashfs-opt 22 \
-  -u "gh-releases-zsync|FreeCAD|FreeCAD|${GH_UPDATE_TAG}|FreeCAD*$(uname -m)*.AppImage.zsync" \
+  -u "gh-releases-zsync|Konam-Automation-Platform|konamcad|${GH_UPDATE_TAG}|KonamCAD*$(uname -m)*.AppImage.zsync" \
   AppDir ${version_name}.AppImage
   # -s --sign-key ${GPG_KEY_ID} \
 
 if [ "${UPLOAD_RELEASE}" == "true" ]; then
     gh release upload --clobber ${BUILD_TAG} "${version_name}.AppImage" "${version_name}.AppImage.zsync"
     if [ "${GH_UPDATE_TAG}" == "weeklies" ]; then
-        generic_name="FreeCAD_weekly-Linux-$(uname -m)"
+        generic_name="KonamCAD_weekly-Linux-$(uname -m)"
         mv "${version_name}.AppImage" "${generic_name}.AppImage"
         mv "${version_name}.AppImage.zsync" "${generic_name}.AppImage.zsync"
         sed -i "s/URL: ${version_name}/URL: ${generic_name}/g" "${generic_name}.AppImage.zsync"

@@ -2517,23 +2517,12 @@ void setAppNameAndIcon()
 {
     const std::map<std::string, std::string>& cfg = App::Application::Config();
 
-    // set application name and icon and organization name (used by QSettings)
-    auto app = cfg.find("Application");
-    if (app != cfg.end()) {
-        QApplication::setApplicationName(QString::fromUtf8(app->second.c_str()));
-    }
-    else {
-        QApplication::setApplicationName(QString::fromStdString(App::Application::getExecutableName()));
-    }
-    auto vendor = cfg.find("ExeVendor");
-    if (vendor != cfg.end()) {
-        QApplication::setOrganizationName(QString::fromUtf8(vendor->second.c_str()));
-    }
-    else {
-        QApplication::setOrganizationName(
-            QString::fromStdString(App::Application::getExecutableName())
-        );
-    }
+    // KonamCAD downstream product identity. Keep FreeCAD's internal module names,
+    // executable compatibility identifiers, and upstream attribution unchanged.
+    // The application name is also used by the About dialog and window title.
+    QApplication::setApplicationName(QStringLiteral("KonamCAD"));
+    QApplication::setApplicationDisplayName(QStringLiteral("KonamCAD"));
+    QApplication::setOrganizationName(QStringLiteral("Konam Automation Platform"));
 #ifndef Q_OS_MACOS
     QApplication::setWindowIcon(
         Gui::BitmapFactory().pixmap(App::Application::Config()["AppIcon"].c_str())

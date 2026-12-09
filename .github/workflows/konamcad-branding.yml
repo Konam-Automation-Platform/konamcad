@@ -1,0 +1,123 @@
+name: KonamCAD branding assets
+
+on:
+  push:
+    branches: [konam/branding-foundation]
+    paths:
+      - 'src/Gui/Icons/*.svg'
+      - 'src/Gui/Application.cpp'
+      - 'package/bundle/linux/create_bundle.sh'
+      - 'package/bundle/osx/Info.plist.template'
+      - 'package/WindowsInstaller/include/declarations.nsh'
+      - 'package/WindowsInstaller/include/gui.nsh'
+      - 'src/Gui/Icons/resource.qrc'
+      - 'src/XDGData/org.freecad.FreeCAD.desktop'
+      - 'package/WindowsInstaller/Settings.nsh'
+      - 'package/WindowsInstaller/include/declarations.nsh'
+      - 'package/WindowsInstaller/include/gui.nsh'
+      - 'package/bundle/osx/create_bundle.sh'
+      - 'package/bundle/linux/AppDir/AppRun'
+      - 'BRANDING.md'
+      - '.github/workflows/konamcad-branding.yml'
+  pull_request:
+    paths:
+      - 'src/Gui/Icons/*.svg'
+      - 'src/Gui/Icons/resource.qrc'
+      - 'src/XDGData/org.freecad.FreeCAD.desktop'
+      - 'package/WindowsInstaller/Settings.nsh'
+      - 'package/bundle/osx/create_bundle.sh'
+      - 'package/bundle/linux/AppDir/AppRun'
+      - 'BRANDING.md'
+      - '.github/workflows/konamcad-branding.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-brand-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate KonamCAD SVG assets
+        run: |
+          python - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          icons = pathlib.Path("src/Gui/Icons")
+          files = [
+              icons / "freecad.svg",
+              icons / "freecadsplash.svg",
+              icons / "konamcad-symbol.svg",
+              icons / "konamcad-wordmark.svg",
+          ]
+          for path in files:
+              ET.parse(path)
+              print(f"Valid SVG: {path}")
+
+          qrc = ET.parse(icons / "resource.qrc").getroot()
+          registered = {node.text for node in qrc.findall(".//file")}
+          for name in ("freecad.svg", "freecadsplash.svg",
+                       "konamcad-symbol.svg", "konamcad-wordmark.svg"):
+              if name not in registered:
+                  raise SystemExit(f"Missing Qt resource registration: {name}")
+          print("All KonamCAD branding resources are registered.")
+
+          app_source = pathlib.Path("src/Gui/Application.cpp").read_text(encoding="utf-8")
+          required_identity = (
+              'QApplication::setApplicationName(QStringLiteral("KonamCAD"));',
+              'QApplication::setApplicationDisplayName(QStringLiteral("KonamCAD"));',
+              'QApplication::setOrganizationName(QStringLiteral("Konam Automation Platform"));',
+          )
+          for identity in required_identity:
+              if identity not in app_source:
+                  raise SystemExit(f"Missing KonamCAD application identity: {identity}")
+          print("KonamCAD desktop application identity is configured.")
+
+          linux_bundle = pathlib.Path("package/bundle/linux/create_bundle.sh").read_text(encoding="utf-8")
+          linux_checks = (
+              "^Name=/s/FreeCAD/KonamCAD/g",
+              "cp ../../../src/Gui/Icons/freecad.svg AppDir/org.freecad.FreeCAD.svg",
+              'version_name="KonamCAD_${BUILD_TAG}-Linux-$(uname -m)"',
+              "gh-releases-zsync|Konam-Automation-Platform|konamcad|",
+          )
+          for check in linux_checks:
+              if check not in linux_bundle:
+                  raise SystemExit(f"Missing Linux KonamCAD branding: {check}")
+
+          mac_plist = pathlib.Path("package/bundle/osx/Info.plist.template").read_text(encoding="utf-8")
+          if "org.konamcad.KonamCAD" not in mac_plist:
+              raise SystemExit("Missing KonamCAD macOS bundle identifier")
+
+          installer = pathlib.Path("package/WindowsInstaller/include/declarations.nsh").read_text(encoding="utf-8")
+          installer_ui = pathlib.Path("package/WindowsInstaller/include/gui.nsh").read_text(encoding="utf-8")
+          if '!define APP_BRAND_NAME "KonamCAD"' not in installer or 'Name "${APP_BRAND_NAME} ${APP_VERSION}"' not in installer_ui:
+              raise SystemExit("Missing KonamCAD Windows installer display identity")
+          print("KonamCAD Linux, macOS and Windows package branding is configured.")
+
+          desktop = pathlib.Path("src/XDGData/org.freecad.FreeCAD.desktop").read_text(encoding="utf-8")
+          if "Name=KonamCAD" not in desktop:
+              raise SystemExit("Linux desktop entry is not branded KonamCAD.")
+          if "Exec=FreeCAD " not in desktop:
+              raise SystemExit("Linux desktop launcher compatibility entry changed unexpectedly.")
+          print("Linux desktop display name is KonamCAD; launcher compatibility is preserved.")
+
+          installer = pathlib.Path("package/WindowsInstaller/Settings.nsh").read_text(encoding="utf-8")
+          if 'ExeFile "KonamCAD_' not in installer:
+              raise SystemExit("Windows installer output filename is not branded KonamCAD.")
+          print("Windows installer output filename is branded KonamCAD.")
+
+          macos = pathlib.Path("package/bundle/osx/create_bundle.sh").read_text(encoding="utf-8")
+          if 'application_menu_name="KonamCAD"' not in macos or 'dmgbuild -s dmg_settings.py "KonamCAD"' not in macos:
+              raise SystemExit("macOS bundle or disk image display identity is not KonamCAD.")
+          if 'FreeCAD.app/Contents/MacOS/FreeCAD' not in macos:
+              raise SystemExit("macOS launcher compatibility path changed unexpectedly.")
+          print("macOS display identity is KonamCAD; executable compatibility is preserved.")
+
+          apprun = pathlib.Path("package/bundle/linux/AppDir/AppRun").read_text(encoding="utf-8")
+          if 'TITLE=$"KonamCAD launch error"' not in apprun or 'NOTMET=$"KonamCAD cannot run because' not in apprun:
+              raise SystemExit("Linux AppImage launch error identity is not KonamCAD.")
+          if 'MAIN="${HERE}/usr/bin/freecad"' not in apprun:
+              raise SystemExit("Linux AppImage executable compatibility path changed unexpectedly.")
+          print("Linux AppImage user-facing launch messages are branded KonamCAD.")
+          PY
