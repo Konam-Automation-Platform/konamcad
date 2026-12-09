@@ -4,7 +4,7 @@
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) defines the contribution process. This guide focuses on
 keeping a change understandable, independently verifiable, and economical to review and build.
-Follow [AI_POLICY.md](../../AI_POLICY.md) for assistance, disclosure, and human responsibility.
+For KonamCAD-specific work, follow [AGENTS.md](../../AGENTS.md) for agent authority, owner approval boundaries, disclosure, and review. The preserved [AI_POLICY.md](../../AI_POLICY.md) governs contributions submitted to upstream FreeCAD.
 
 ## Keep one problem visible
 
@@ -43,7 +43,7 @@ splitting one inseparable operation into incomplete PRs just to meet a line coun
 Make the intention clear at both levels: what the complete PR achieves, and why each commit
 exists. Separate mechanical changes from behavioral ones where useful. Reviewers should be
 able to inspect the commits in order and then assess the complete PR diff without reconstructing
-the development history. The contributor provides that context in their own words.
+the development history. The authoring agent provides that context clearly and accurately, with the owner setting direction and approving material scope.
 
 Before broad implementation, check the
 [working-group and FEP requirements](design-proposals.md#involve-the-responsible-working-groups).
@@ -57,12 +57,9 @@ the behavior and regression together is also appropriate when that makes the cha
 to evaluate. There is no blanket requirement that tests be disposable or always separate.
 
 Use short imperative subjects with the module's established prefix. Explain the cause and
-design choice in the body when the diff alone is insufficient. These messages are the human
-contributor's own words; AI disclosure does not replace an explanation of the change.
+design choice in the body when the diff alone is insufficient. These messages must accurately describe the change and its rationale. Agents may write them under the KonamCAD delegation; AI disclosure does not replace an explanation of the change.
 
-Preserve human authorship when bringing in existing work. CONTRIBUTING.md specifies the
-attribution and follow-up requirements for cherry-picks, including when a human co-author
-trailer is needed. AI-assistance disclosure is a separate matter from human authorship.
+Preserve original authorship and attribution when bringing in existing work. CONTRIBUTING.md specifies the attribution and follow-up requirements for cherry-picks. Never invent a human author or co-author; disclose AI assistance accurately.
 
 Before cherry-picking, inspect prerequisites and check whether the patch is already present
 under another commit. When adapting it, preserve current transaction, restore, and API behavior
@@ -113,8 +110,4 @@ workflow tests can support the logic, but do not establish live platform behavio
 
 ## Keep responsibility explicit
 
-The contributor reviews, understands, and tests the final work. Public issues, PR descriptions,
-commit messages, comments, and review replies are written by the contributor as required by
-AI_POLICY.md. The policy's attestation is theirs to make; tool access or an automated check
-cannot make it on their behalf. Disclose assistance accurately and preserve applicable license
-and attribution requirements.
+For KonamCAD, agents may prepare implementation, review findings, commits, pull requests, and routine responses within the standing delegation in AGENTS.md. The implementing agent must conduct a separate review pass and report exact validation evidence. Never claim a human performed a review or test that did not occur, and never complete an upstream human-responsibility attestation on anyone's behalf. Work submitted to upstream FreeCAD remains subject to its AI_POLICY.md.
