@@ -1,4 +1,7 @@
-# FreeCAD Contribution Process (FCP)
+# KonamCAD Contribution Process
+
+This repository is a downstream distribution maintained by the Konam organisation. The technical quality, licensing, attribution, and review principles inherited from FreeCAD remain important, but KonamCAD uses its own agent-enabled operating process. For KonamCAD-specific work, [AGENTS.md](AGENTS.md) defines standing agent authority and owner approval boundaries. The preserved [AI_POLICY.md](AI_POLICY.md) is the upstream FreeCAD policy and applies when submitting work to the upstream FreeCAD project; it does not prohibit the owner from delegating work within this downstream repository.
+
 
 For practical advice on implementation, architecture, reuse, UI design, testing and review,
 see the [contributor guidelines](contrib/guidelines/README.md).
@@ -34,10 +37,11 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 6. FreeCAD uses the Pull Request workflow for evaluating and accepting contributions.
 
 ## 3. Roles
-1. "User": A member of the wider FreeCAD community who uses the software.
-2. "Contributor": A person who submits a contribution that resolves a previously identified problem. Contributors do not have commit access to the repository unless they are also Maintainers. Everyone, without distinction or discrimination, SHALL have an equal right to become a Contributor.
-3. "Maintainer": A person who merges contributions. Maintainers may or may not be Contributors. Their role is to enforce the process. Maintainers have commit access to the repository.
-4. "Administrator": Administrators have additional authority to maintain the list of designated Maintainers.
+1. **Owner:** The project owner sets product direction, approves material scope, and controls the approval-gated actions listed in [AGENTS.md](AGENTS.md).
+2. **Contributor:** An authorised human or AI agent that investigates and implements an agreed change. Agents must preserve provenance and must never claim to be human authors.
+3. **Maintainer/reviewer:** An authorised agent or repository maintainer that reviews changes, verifies evidence, and merges eligible pull requests under the standing delegation in [AGENTS.md](AGENTS.md).
+4. **Administrator:** The owner or an explicitly authorised repository administrator who controls repository-level settings and access.
+
 
 ## 4. Licensing, Ownership, and Credit
 1. FreeCAD is distributed under the Lesser General Public License, version 2, or superior (LGPL2+).  Additional details can be found in the LICENSE file.
@@ -65,7 +69,7 @@ The FreeCAD Contribution Process is expressed here with the following specific g
     1. the PR description MUST contain proper attribution as the first line, for example: "This is work of XYZ cherry-picked from <link>";
     2. all commits MUST have proper authorship, i.e. be authored by the original author and committed by the author of the PR;
     3. if changes to cherry-picked commits are necessary they SHOULD be done as follow-up commits. If it is not possible to do so, then the modified commits MUST contain a `Co-Authored-By` trailer in their commit message.
-14. Contributions must meet existing quality standards and comply with the [AI Policy](https://github.com/FreeCAD/FreeCAD/blob/main/AI_POLICY.md): All communication should be done by contributors (people), AI is only used in an assistive way, contributors fully understand their contributions, and people are fully in the driver seat.
+14. KonamCAD contributions MUST follow the agent-enabled workflow in [AGENTS.md](AGENTS.md). Agents MAY author implementation changes and routine repository communications on the owner's behalf within delegated scope. Agents MUST perform a separate review pass, provide accurate validation evidence, preserve attribution and licensing, and MUST NOT fabricate human authorship, approval, or testing. Contributions intended for upstream FreeCAD remain subject to the upstream [AI Policy](https://github.com/FreeCAD/FreeCAD/blob/main/AI_POLICY.md).
 15. The contributor provides reasonable assurance that the contribution does not infringe third-party copyrights or license terms.
 16. A “Valid PR” is one which satisfies the above requirements.
 
@@ -78,12 +82,10 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 5. Issue authors SHOULD focus on User tasks and avoid comparisons to other software solutions.
 6. The User or Contributor SHOULD seek consensus on the accuracy of their observation and the value of solving the problem.
 7. To submit a solution to a problem, a Contributor SHALL create a pull request back to the project.
-8. Contributors and Maintainers SHALL NOT commit changes directly to the target branch.
+8. Agents and maintainers SHALL NOT commit substantive changes directly to main. Use a topic branch and pull request so CI and review evidence are recorded.
 9. To discuss a proposed solution, Users MAY comment on the Pull Request in GitHub. Forum conversations regarding the solution SHOULD be discouraged and conversation redirected to the Pull Request or the related issue.
 10. To accept or reject a Pull Request, a Maintainer SHALL use GitHub's interface.
-11. Maintainers SHOULD NOT merge their own PRs except:
-    1. in exceptional cases, such as non-responsiveness from other Maintainers for an extended period.
-    2. If the Maintainer is also the primary developer of the workbench or subsystem.
+11. An authorised agent MAY merge its own pull request after a separate review pass and successful required CI, provided the change remains within the owner's delegated scope and no approval-gated action is involved. The agent MUST NOT bypass branch protection or required checks.
 
 12. Maintainers SHALL merge valid PRs from other Contributors rapidly.
 13. Maintainers MAY, at their discretion merge PRs that have not met all criteria to be considered valid to:
