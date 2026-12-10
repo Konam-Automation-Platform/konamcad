@@ -3,8 +3,7 @@
 [Guide index](README.md) · [Testing](testing-and-validation.md) · [Contributing](contributing-changes.md)
 
 Review establishes that a change solves its stated problem without silently damaging another
-workflow. It also makes the implementation understandable to the next contributor. The same
-process is useful before writing a fix, while reviewing one's own work, and when reviewing a PR.
+workflow. It also makes the implementation understandable to the next contributor. The same process is useful before writing a fix, during the implementing agent's separate self-review, and when independently reviewing a pull request.
 
 ## Establish the problem before judging a patch
 
@@ -159,9 +158,6 @@ Inspect the code around the changed lines and the reachable callers and users ag
 the implementation settles. Check the affected contracts for regressions, crashes, build or
 link failures, stale state, UI/UX inconsistencies, and unexpected behavior. The depth follows
 the actual impact of the change; a local successful example does not establish shared callers
-remain correct. Use the validation guide and the human author's workflow testing as evidence.
+remain correct. Use the validation guide, automated checks, and any available runtime or owner-performed workflow testing as evidence. Clearly state when physical GUI testing was not available.
 
-Conclude with the verified behavior, important limitations, and validation still needed. Review
-is a collaborative engineering discussion; new evidence can change either the implementation
-or the reviewer's initial assessment. The contributor remains responsible for understanding
-and presenting the final work under [AI_POLICY.md](../../AI_POLICY.md).
+Conclude with the verified behavior, important limitations, and validation still needed. Review is an evidence-based engineering process; new evidence can change either the implementation or the reviewer's initial assessment. For KonamCAD, agent review is the default under [AGENTS.md](../../AGENTS.md). Work submitted to upstream FreeCAD remains subject to [AI_POLICY.md](../../AI_POLICY.md).

@@ -1,116 +1,91 @@
-<a href="https://freecad.org"><img src="/src/Gui/Icons/freecad.svg" height="100px" width="100px"></a>
+# KonamCAD
 
-### Your own 3D Parametric Modeler
+<a href="https://github.com/Konam-Automation-Platform/konamcad"><img src="/src/Gui/Icons/konamcad-symbol.svg" height="100" width="100" alt="KonamCAD symbol"></a>
 
-[Website](https://www.freecad.org) •
-[Documentation](https://wiki.freecad.org) •
-[Forum](https://forum.freecad.org/) •
-[Bug tracker](https://github.com/FreeCAD/FreeCAD/issues) •
-[Git repository](https://github.com/FreeCAD/FreeCAD) •
-[Blog](https://www.freecad.org/news/)
+### Open-source parametric 3D design
 
+KonamCAD is an independently branded, cross-platform parametric 3D modeler built as a downstream distribution of [FreeCAD](https://www.freecad.org). It is intended for designing real-world objects, from mechanical parts and products to architectural and engineering models.
 
-[![Release](https://img.shields.io/github/release/freecad/freecad.svg)](https://github.com/freecad/freecad/releases/latest) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg)](https://crowdin.com/project/freecad)
+The project retains FreeCAD's established modeling technology and file-format compatibility while developing a distinct KonamCAD product identity.
 
-<img src="/.github/images/partdesign.jpg" width="800"/>
+**Project status:** The source repository and initial branding foundation are in place. KonamCAD-specific release packages are not yet published. Until official KonamCAD builds are available, do not treat upstream FreeCAD downloads as KonamCAD releases.
 
-Overview
---------
+## Project links
 
-* **Freedom to build what you want**  FreeCAD is an open-source parametric 3D
-modeler for designing real-life objects of any size. Parametric modeling lets
-you modify a design by changing parameters in its model history.
+- **Source:** [KonamCAD on GitHub](https://github.com/Konam-Automation-Platform/konamcad)
+- **Brand identity:** [BRANDING.md](BRANDING.md)
+- **Upstream project:** [FreeCAD](https://github.com/FreeCAD/FreeCAD)
+- **Upstream documentation:** [FreeCAD documentation](https://wiki.freecad.org)
+- **Upstream developer handbook:** [Building FreeCAD](https://www.freecad.org/dev/setup/build/)
+- **Upstream community:** [FreeCAD forum](https://forum.freecad.org/)
 
-* **Create 3D from 2D and back** FreeCAD lets you sketch geometry-constrained
-2D shapes and use them as a base to build other objects. It also provides tools
-to adjust dimensions and create high-quality production drawings from 3D models.
+## What it can do
 
-* **Designed for your needs** FreeCAD is designed to fit a wide range of uses
-including product design, mechanical engineering and architecture,
-whether you are a hobbyist, programmer, experienced CAD user, student or teacher.
+As a downstream distribution of FreeCAD, KonamCAD inherits the upstream application's core capabilities:
 
-* **Cross platform** FreeCAD runs on Windows, macOS and Linux operating systems.
+- **Parametric modeling:** build models whose dimensions and features can be changed through their design history.
+- **2D and 3D workflows:** create constrained sketches, develop 3D geometry, and produce technical drawings.
+- **Engineering and design:** support product design, mechanical engineering, architecture, education, and maker workflows.
+- **Extensibility:** use the Python API and workbench ecosystem inherited from FreeCAD.
+- **Cross-platform foundation:** the upstream application supports Linux, Windows, and macOS; KonamCAD packaging and release readiness are being developed.
 
-* **Underlying technology**
-    * **OpenCASCADE** A powerful geometry kernel, the most important component of FreeCAD
-    * **Coin3D library** Open Inventor-compliant 3D scene representation model
-    * **Python** FreeCAD offers a broad Python API
-    * **Qt** Graphical user interface built with Qt
+## Technology
 
+KonamCAD builds on the FreeCAD technology stack, including:
 
-Installing
-----------
+- **Open CASCADE Technology (OCCT)** for geometric modeling.
+- **Coin3D** for 3D scene representation.
+- **Qt** for the graphical user interface.
+- **Python** for scripting and application extensibility.
 
-Precompiled packages for stable releases are available for Windows, macOS and Linux on the
-[latest releases page](https://github.com/FreeCAD/FreeCAD/releases/latest).
+These components and their licenses remain subject to their respective upstream and third-party terms.
 
-On most Linux distributions, FreeCAD is also directly installable from the 
-software center application.
+## Getting the source
 
-For weekly development releases visit the [releases page](https://github.com/FreeCAD/FreeCAD/releases/).
+Clone the repository:
 
-Other options are described on the [wiki Download page](https://wiki.freecad.org/Download).
+~~~sh
+git clone https://github.com/Konam-Automation-Platform/konamcad.git
+cd konamcad
+~~~
 
-Compiling
----------
+The build system is inherited from FreeCAD. Consult the [upstream build handbook](https://www.freecad.org/dev/setup/build/) for platform dependencies and build instructions. Build configuration, packaging, and runtime branding are still being validated for KonamCAD; a successful upstream FreeCAD build guide does not by itself establish that an official KonamCAD installer is available.
 
-See the [Developers Handbook – Building FreeCAD](https://www.freecad.org/dev/setup/build/)
-for build instructions.
+## Distribution channels
 
+The approved distribution strategy covers:
 
-Reporting Issues
----------
+- **GitHub Releases** as the canonical source for Windows, macOS, and Linux release artifacts.
+- **Softonic** for Windows and macOS.
+- **Microsoft Store** for Windows.
+- **Flathub** and **Snap Store** for Linux.
+- **APKPure** is reserved for a possible future Android edition; no Android release is currently in scope.
 
-To report an issue please:
+All marketplace packages must trace back to an approved KonamCAD release tag and pass release validation. Public releases and marketplace submissions require explicit owner approval; CI success alone does not authorize publication.
 
-- Consider posting to the [Forum](https://forum.freecad.org), [Discord](https://discord.com/invite/w2cTKGzccC) channel, or [Reddit](https://www.reddit.com/r/FreeCAD) to verify the issue; 
-- Search the existing [issues](https://github.com/FreeCAD/FreeCAD/issues) for potential duplicates; 
-- Use the most updated stable or [development versions](https://github.com/FreeCAD/FreeCAD/releases/) of FreeCAD; 
-- Post version info from `Help > About FreeCAD > Copy to clipboard`; 
-- Restart FreeCAD in safe mode `Help > Restart in safe mode` and try to reproduce the issue again. If the issue is resolved it can be fixed by deleting the FreeCAD config files.
-- Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue; 
-- Post a Step-By-Step explanation on how to recreate the issue; 
-- Upload an example file (FCStd as ZIP file) to demonstrate the problem; 
+See [Distribution Strategy](docs/distribution-strategy.md) for the channel matrix, integrity requirements, governance, and rollout sequence.
 
-For more details see:
+## Downloads
 
-- [Bug Tracker](https://github.com/FreeCAD/FreeCAD/issues)
-- [Reporting Issues and Requesting Features](https://github.com/FreeCAD/FreeCAD/issues/new/choose)
-- [Contributing](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)
-- [Help Forum](https://forum.freecad.org/viewforum.php?f=3)
+There are currently no official KonamCAD release binaries published. When release packages are ready, they will be published on the [KonamCAD GitHub Releases page](https://github.com/Konam-Automation-Platform/konamcad/releases).
 
-Contributing Code
------------------
+Do not use the upstream FreeCAD release badge or upstream download links as if they were KonamCAD builds.
 
-Read the [contribution process](CONTRIBUTING.md) and the
-[contributor guidelines](contrib/guidelines/README.md) for practical advice on architecture,
-code reuse, implementation, UI design, testing, and review. The guides link to relevant
-sections of the [Developers Handbook](https://www.freecad.org/dev) and FEPs.
+## Reporting issues
 
-> [!NOTE]
-The [FPA](https://fpa.freecad.org) offers developers the opportunity
-to apply for a grant to work on projects of their choosing. Check
-[jobs and funding](https://fpa.freecad.org/programs/job-offers) to know more.
+Please use the [KonamCAD issue tracker](https://github.com/Konam-Automation-Platform/konamcad/issues) for bugs and feature requests relating to this distribution. Include:
 
+- KonamCAD version or commit, operating system, and relevant build details.
+- The steps needed to reproduce the issue.
+- The expected result and the actual result.
+- A minimal example file or screenshot when it helps explain the problem.
 
-Usage & Getting Help
---------------------
+For issues that reproduce in upstream FreeCAD without KonamCAD-specific changes, consult the [FreeCAD issue tracker](https://github.com/FreeCAD/FreeCAD/issues) and follow its contribution process.
 
-The FreeCAD wiki contains documentation on general usage and Python scripting.
-View these pages for more information:
+## Contributing
 
-- [Getting started](https://wiki.freecad.org/Getting_started)
-- [Features list](https://wiki.freecad.org/Feature_list)
-- [Frequent questions](https://wiki.freecad.org/FAQ/en)
-- [Workbenches](https://wiki.freecad.org/Workbenches)
-- [Scripting](https://wiki.freecad.org/Power_users_hub)
-- [Developers Handbook](https://www.freecad.org/dev)
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and the [contributor guidelines](contrib/guidelines/README.md) before making changes. KonamCAD uses an agent-enabled contribution workflow with owner-delegated scope and automated validation. Upstream FreeCAD attribution, copyright notices, licenses, and third-party acknowledgements must remain intact.
 
-The [FreeCAD forum](https://forum.freecad.org) is a great place
-to find help and solve specific problems when learning to use FreeCAD.
+## Relationship with FreeCAD
 
----
-
-<p>This project receives generous infrastructure support from
-  <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
-</p>
+KonamCAD is a downstream distribution, not the original FreeCAD project. It is not endorsed by or affiliated with the FreeCAD maintainers unless separately stated by those maintainers. The project preserves applicable upstream copyright notices, license files, contributor credits, technical identifiers, APIs, and file-format compatibility. See [BRANDING.md](BRANDING.md) for the identity and attribution rules.
