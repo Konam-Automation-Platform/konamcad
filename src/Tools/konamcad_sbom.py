@@ -128,7 +128,7 @@ def build_inventory(lock: dict[str, Any], platform: str, source_commit: str | No
 
     metadata: dict[str, Any] = {
         "timestamp": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-        "tools": [{"vendor": "Konam Automation Platform", "name": "KonamCAD Pixi SBOM generator", "version": "0.1.0"}],
+        "tools": {"components": [{"type": "application", "author": "Konam Automation Platform", "name": "KonamCAD Pixi SBOM generator", "version": "0.1.0"}]},
         "component": {
             "type": "application",
             "name": "KonamCAD",
