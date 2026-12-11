@@ -5,7 +5,7 @@
 `src/Tools/konamcad_sbom.py` reads the repository's resolved `pixi.lock` and emits:
 
 - a platform-specific CycloneDX 1.6 component inventory;
-- package versions, source URLs, build strings where present, and SHA-256 hashes from lock metadata;
+- package versions, source URLs, build strings, and SHA-256 hashes; Conda name/version/build values are derived from the immutable package artifact filename when Pixi lock records omit explicit fields;
 - license values exactly as recorded by Pixi, without silently converting custom strings into SPDX identifiers;
 - a separate review report listing components with missing license metadata.
 
@@ -40,7 +40,7 @@ Repeat for each exact platform key in `pixi.lock`. Keep outputs attached to a ca
 
 ## Validation
 
-Unit tests use a small synthetic lockfile fixture to verify platform filtering, source/hash metadata, license reporting, and fail-closed handling of unknown platforms. They run with the existing `src/Tools/tests` unittest suite in the Pixi workflow.
+Unit tests use synthetic lockfile fixtures to verify platform filtering, source/hash metadata, license reporting, fail-closed handling of unknown platforms, and distinct Conda artifact identities where package names differ only by hyphen versus underscore. They run with the existing `src/Tools/tests` unittest suite in the Pixi workflow.
 
 ## Next implementation stages
 
