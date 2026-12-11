@@ -182,7 +182,7 @@ def main() -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.review_report.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(bom, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        args.review_report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        args.review_report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"SBOM generation failed: {exc}", file=sys.stderr)
         return 2
