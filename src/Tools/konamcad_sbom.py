@@ -42,7 +42,7 @@ def _safe_name(record: dict[str, Any], url: str) -> str:
     if isinstance(name, str) and name.strip():
         return name.strip()
     filename = Path(urlparse(url).path).name
-    stem = re.sub(r"\\.(conda|tar\\.bz2|whl)$", "", filename, flags=re.IGNORECASE)
+    stem = re.sub(r"\.(conda|tar\.bz2|whl)$", "", filename, flags=re.IGNORECASE)
     return stem or "unknown-package"
 
 
@@ -143,16 +143,11 @@ def build_inventory(lock: dict[str, Any], platform: str, source_commit: str | No
     if source_commit:
         metadata["component"]["properties"].append({"name": "konamcad:source-commit", "value": source_commit})
 
+    digest = hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()
     bom = {
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
-        "serialNumber": "urn:uuid:" + "-".join((
-            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[:8],
-            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[8:12],
-            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[12:16],
-            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[16:20],
-            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[20:32],
-        )),
+        "serialNumber": "urn:uuid:" + f"{digest[:8]}-{digest[8:12]}-{digest[12:16]}-{digest[16:20]}-{digest[20:32]}",
         "version": 1,
         "metadata": metadata,
         "components": sorted(components, key=lambda item: (item["name"].lower(), item["version"])),
@@ -186,7 +181,7 @@ def main() -> int:
         bom, report = build_inventory(lock, args.platform, args.source_commit)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.review_report.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(bom, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(bom, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         args.review_report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"SBOM generation failed: {exc}", file=sys.stderr)
