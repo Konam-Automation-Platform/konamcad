@@ -146,9 +146,13 @@ def build_inventory(lock: dict[str, Any], platform: str, source_commit: str | No
     bom = {
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
-        "serialNumber": "urn:uuid:" + hashlib.sha256(
-            (platform + "|" + "|".join(sorted(seen))).encode("utf-8")
-        ).hexdigest()[:32],
+        "serialNumber": "urn:uuid:" + "-".join((
+            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[:8],
+            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[8:12],
+            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[12:16],
+            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[16:20],
+            hashlib.sha256((platform + "|" + "|".join(sorted(seen))).encode("utf-8")).hexdigest()[20:32],
+        )),
         "version": 1,
         "metadata": metadata,
         "components": sorted(components, key=lambda item: (item["name"].lower(), item["version"])),
