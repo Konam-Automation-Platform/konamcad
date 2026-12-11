@@ -1,0 +1,118 @@
+name: Private candidate package build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: konamcad-private-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    name: ${{ matrix.label }} candidate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-64
+            label: Linux x86_64 AppImage
+            os: ubuntu-22.04
+            artifact_path: package/bundle/linux/*.AppImage
+          - target: osx-arm64
+            label: macOS Apple Silicon DMG
+            os: macos-15
+            artifact_path: package/bundle/osx/*.dmg
+          - target: win-64
+            label: Windows x64 portable archive
+            os: windows-2022
+            artifact_path: package/bundle/windows/*.7z
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
+    env:
+      TARGET_PLATFORM: ${{ matrix.target }}
+      BUILD_TAG: candidate-${{ github.sha }}
+      UPLOAD_RELEASE: "false"
+      MAKE_INSTALLER: "false"
+      MACOS_SIGN_RELEASE: "0"
+      WINDOWS_SIGN_RELEASE: "0"
+      KONAMCAD_SKIP_3DCONNEXION: "1"
+
+    steps:
+      - name: Checkout exact workflow commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set Windows Pixi cache locations
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          "PIXI_CACHE_DIR=D:\\rattler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "RATTLER_CACHE_DIR=D:\\rattler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Set up locked Pixi environment
+        uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+        with:
+          pixi-version: v0.82.1
+          cache: false
+          locked: true
+
+      - name: Build application binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${RUNNER_OS}" == "macOS" ]]; then
+            export MACOS_DEPLOYMENT_TARGET="15.0"
+          fi
+          python3 package/scripts/write_version_info.py ../freecad_version.txt
+          pixi run --locked bash package/bundle/build.sh
+
+      - name: Assemble unsigned, unpublished candidate package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd package/bundle
+          case "${RUNNER_OS}" in
+            Linux) export OSFOLDER=linux ;;
+            macOS) export OSFOLDER=osx ;;
+            Windows) export OSFOLDER=windows ;;
+            *) echo "Unsupported runner: ${RUNNER_OS}" >&2; exit 1 ;;
+          esac
+          pixi run --locked bash "${OSFOLDER}/create_bundle.sh"
+
+      - name: Record candidate package evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-evidence
+          {
+            echo "product: KonamCAD"
+            echo "source_commit: ${GITHUB_SHA}"
+            echo "target_platform: ${TARGET_PLATFORM}"
+            echo "runner: ${RUNNER_OS}"
+            echo "upload_release: ${UPLOAD_RELEASE}"
+            echo "make_installer: ${MAKE_INSTALLER}"
+            echo "signing: disabled"
+            echo "build_time_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > candidate-evidence/build-metadata.txt
+          find package/bundle -maxdepth 3 -type f \\
+            \\( -name '*.AppImage' -o -name '*.dmg' -o -name '*.7z' \\) -print0 |
+            while IFS= read -r -d '' file; do
+              sha256sum "$file" >> candidate-evidence/package-sha256.txt
+            done
+          test -s candidate-evidence/package-sha256.txt
+
+      - name: Upload private workflow artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: konamcad-candidate-${{ matrix.target }}-${{ github.sha }}
+          path: |
+            ${{ matrix.artifact_path }}
+            candidate-evidence/
+          if-no-files-found: error
+          retention-days: 14
