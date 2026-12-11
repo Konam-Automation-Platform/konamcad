@@ -62,6 +62,32 @@ class TestKonamCADSBOM(unittest.TestCase):
         self.assertEqual([item["name"] for item in bom["components"]], ["gamma"])
         self.assertEqual(report["components_missing_license_metadata"], 0)
 
+
+    def test_conda_artifact_metadata_and_distinct_names(self):
+        hyphen_url = "https://conda.example/noarch/cached-property-2.0.1-pyhcf101f3_0.conda"
+        underscore_url = "https://conda.example/noarch/cached_property-2.0.1-pyhcf101f3_0.conda"
+        lock = {
+            "packages": [
+                {"conda": hyphen_url, "sha256": "a" * 64, "license": "BSD-3-Clause"},
+                {"conda": underscore_url, "sha256": "b" * 64, "license": "BSD-3-Clause"},
+            ],
+            "environments": {
+                "default": {
+                    "packages": {
+                        "linux-64": [{"conda": hyphen_url}, {"conda": underscore_url}]
+                    }
+                }
+            },
+        }
+        bom, report = build_inventory(lock, "linux-64")
+        self.assertEqual(report["component_count"], 2)
+        self.assertEqual(
+            {(item["name"], item["version"]) for item in bom["components"]},
+            {("cached-property", "2.0.1"), ("cached_property", "2.0.1")},
+        )
+        self.assertEqual(len({item["bom-ref"] for item in bom["components"]}), 2)
+        self.assertEqual(len({item["purl"] for item in bom["components"]}), 2)
+
     def test_unknown_platform_fails_closed(self):
         with self.assertRaises(ValueError):
             build_inventory(self.lock, "linux-arm64")
