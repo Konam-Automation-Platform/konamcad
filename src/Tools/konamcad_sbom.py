@@ -58,13 +58,13 @@ def _safe_name(record: dict[str, Any], package_type: str, url: str) -> str:
 
 
 def _component(record: dict[str, Any], package_type: str, url: str, platform: str) -> dict[str, Any]:
-    conda_name, conda_version, conda_build = ("", "", "")
+    conda_version, conda_build = ("", "")
     if package_type == "conda":
-        conda_name, conda_version, conda_build = _conda_filename_metadata(url)
+        _, conda_version, conda_build = _conda_filename_metadata(url)
     name = _safe_name(record, package_type, url)
     version = str(record.get("version") or conda_version or "unknown")
     build = record.get("build") or conda_build
-    normalized_name = re.sub(r"[-_.]+", "-", name).lower()
+    normalized_name = name.lower() if package_type == "conda" else re.sub(r"[-_.]+", "-", name).lower()
     purl_type = "pypi" if package_type == "pypi" else "conda"
     qualifiers = []
     if build:
