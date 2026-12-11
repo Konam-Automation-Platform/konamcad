@@ -52,8 +52,8 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          "PIXI_CACHE_DIR=D:\\rattler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          "RATTLER_CACHE_DIR=D:\\rattler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "PIXI_CACHE_DIR=D:\rattler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "RATTLER_CACHE_DIR=D:\rattler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Set up locked Pixi environment
         uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
@@ -100,8 +100,8 @@ jobs:
             echo "signing: disabled"
             echo "build_time_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           } > candidate-evidence/build-metadata.txt
-          find package/bundle -maxdepth 3 -type f \\
-            \\( -name '*.AppImage' -o -name '*.dmg' -o -name '*.7z' \\) -print0 |
+          find package/bundle -maxdepth 3 -type f \
+            \( -name '*.AppImage' -o -name '*.dmg' -o -name '*.7z' \) -print0 |
             while IFS= read -r -d '' file; do
               sha256sum "$file" >> candidate-evidence/package-sha256.txt
             done
