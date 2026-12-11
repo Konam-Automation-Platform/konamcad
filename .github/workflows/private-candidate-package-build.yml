@@ -23,7 +23,7 @@ jobs:
             artifact_path: package/bundle/linux/*.AppImage
           - target: osx-arm64
             label: macOS Apple Silicon DMG
-            os: macos-15
+            os: macos-latest
             artifact_path: package/bundle/osx/*.dmg
           - target: win-64
             label: Windows x64 portable archive
