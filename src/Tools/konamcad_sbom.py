@@ -16,7 +16,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 try:
     import yaml
@@ -37,21 +37,43 @@ def _package_key(package: dict[str, Any]) -> tuple[str, str]:
     raise ValueError(f"Unsupported Pixi package record: {package!r}")
 
 
-def _safe_name(record: dict[str, Any], url: str) -> str:
+def _conda_filename_metadata(url: str) -> tuple[str, str, str]:
+    filename = Path(urlparse(url).path).name
+    stem = re.sub(r"\.(conda|tar\.bz2)$", "", filename, flags=re.IGNORECASE)
+    parts = stem.rsplit("-", 2)
+    if len(parts) != 3 or not all(parts):
+        raise ValueError(f"Cannot parse Conda package filename: {filename}")
+    return parts[0], parts[1], parts[2]
+
+
+def _safe_name(record: dict[str, Any], package_type: str, url: str) -> str:
     name = record.get("name")
     if isinstance(name, str) and name.strip():
         return name.strip()
+    if package_type == "conda":
+        return _conda_filename_metadata(url)[0]
     filename = Path(urlparse(url).path).name
-    stem = re.sub(r"\.(conda|tar\.bz2|whl)$", "", filename, flags=re.IGNORECASE)
+    stem = re.sub(r"\.whl$", "", filename, flags=re.IGNORECASE)
     return stem or "unknown-package"
 
 
 def _component(record: dict[str, Any], package_type: str, url: str, platform: str) -> dict[str, Any]:
-    name = _safe_name(record, url)
-    version = str(record.get("version") or "unknown")
+    conda_name, conda_version, conda_build = ("", "", "")
+    if package_type == "conda":
+        conda_name, conda_version, conda_build = _conda_filename_metadata(url)
+    name = _safe_name(record, package_type, url)
+    version = str(record.get("version") or conda_version or "unknown")
+    build = record.get("build") or conda_build
     normalized_name = re.sub(r"[-_.]+", "-", name).lower()
     purl_type = "pypi" if package_type == "pypi" else "conda"
-    bom_ref = f"pkg:{purl_type}/{normalized_name}@{version}?platform={platform}"
+    qualifiers = []
+    if build:
+        qualifiers.append("build=" + quote(str(build), safe="._-"))
+    qualifiers.append("platform=" + quote(platform, safe="._-"))
+    purl = f"pkg:{purl_type}/{normalized_name}@{version}?" + "&".join(qualifiers)
+    artifact_hash = record.get("sha256")
+    identity_hash = artifact_hash if isinstance(artifact_hash, str) and artifact_hash else hashlib.sha256(url.encode("utf-8")).hexdigest()
+    bom_ref = f"urn:konamcad:pixi:{platform}:{identity_hash}"
 
     hashes = []
     sha256 = record.get("sha256")
@@ -63,7 +85,7 @@ def _component(record: dict[str, Any], package_type: str, url: str, platform: st
         "bom-ref": bom_ref,
         "name": name,
         "version": version,
-        "purl": f"pkg:{purl_type}/{normalized_name}@{version}",
+        "purl": purl,
         "externalReferences": [{"type": "distribution", "url": url}],
         "properties": [
             {"name": "konamcad:inventory-scope", "value": "resolved-pixi-environment"},
@@ -73,7 +95,6 @@ def _component(record: dict[str, Any], package_type: str, url: str, platform: st
     }
     if hashes:
         component["hashes"] = hashes
-    build = record.get("build")
     if isinstance(build, str) and build:
         component["properties"].append({"name": "pixi:build", "value": build})
     license_value = record.get("license")
