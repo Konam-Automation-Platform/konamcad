@@ -147,11 +147,15 @@ echo -e "\nCreate the appimage"
 # export GPG_TTY=$(tty)
 chmod a+x ./AppDir/AppRun
 export VERSION="${BUILD_TAG}"
+APPIMAGE_UPDATE_ARGS=()
+if [ "${UPLOAD_RELEASE}" == "true" ]; then
+    APPIMAGE_UPDATE_ARGS=(-u "gh-releases-zsync|Konam-Automation-Platform|konamcad|${GH_UPDATE_TAG}|KonamCAD*$(uname -m)*.AppImage.zsync")
+fi
 ./appimagetool-$(uname -m).AppImage \
   --comp zstd \
   --mksquashfs-opt -Xcompression-level \
   --mksquashfs-opt 22 \
-  -u "gh-releases-zsync|Konam-Automation-Platform|konamcad|${GH_UPDATE_TAG}|KonamCAD*$(uname -m)*.AppImage.zsync" \
+  "${APPIMAGE_UPDATE_ARGS[@]}" \
   AppDir ${version_name}.AppImage
   # -s --sign-key ${GPG_KEY_ID} \
 
