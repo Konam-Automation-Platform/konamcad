@@ -1,0 +1,82 @@
+name: KonamCAD SBOM validation
+
+on:
+  pull_request:
+    paths:
+      - "src/Tools/konamcad_sbom.py"
+      - "src/Tools/tests/test_konamcad_sbom.py"
+      - "pixi.lock"
+      - ".github/workflows/konamcad-sbom-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: konamcad-sbom-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate lockfile inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up isolated Python environment
+        run: |
+          python3 -m venv "${RUNNER_TEMP}/konamcad-sbom-venv"
+          "${RUNNER_TEMP}/konamcad-sbom-venv/bin/python" -m pip install --disable-pip-version-check "PyYAML==6.0.3"
+
+      - name: Run focused unit tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          "${RUNNER_TEMP}/konamcad-sbom-venv/bin/python" -m unittest discover \
+            -s src/Tools/tests -p "test_konamcad_sbom.py" -v
+
+      - name: Generate inventories for every locked platform
+        env:
+          PYTHON: ${{ runner.temp }}/konamcad-sbom-venv/bin/python
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          output_dir="${RUNNER_TEMP}/konamcad-sbom"
+          mkdir -p "${output_dir}"
+          for platform in $("${PYTHON}" -c "import yaml; lock=yaml.safe_load(open('pixi.lock', encoding='utf-8')); print(' '.join(lock['environments']['default']['packages'].keys()))"); do
+            "${PYTHON}" src/Tools/konamcad_sbom.py \
+              --lockfile pixi.lock \
+              --platform "${platform}" \
+              --output "${output_dir}/konamcad-${platform}.cdx.json" \
+              --review-report "${output_dir}/konamcad-${platform}-license-review.json" \
+              --source-commit "${SOURCE_COMMIT}"
+          done
+          "${PYTHON}" - "${output_dir}" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          output = pathlib.Path(sys.argv[1])
+          sboms = sorted(output.glob("*.cdx.json"))
+          reports = sorted(output.glob("*-license-review.json"))
+          if not sboms or len(sboms) != len(reports):
+              raise SystemExit("Expected one SBOM and one license review report per platform")
+          for path in sboms:
+              bom = json.loads(path.read_text(encoding="utf-8"))
+              if bom.get("bomFormat") != "CycloneDX" or bom.get("specVersion") != "1.6":
+                  raise SystemExit(f"Invalid CycloneDX metadata in {path.name}")
+              if not bom.get("components"):
+                  raise SystemExit(f"No components found in {path.name}")
+          for path in reports:
+              report = json.loads(path.read_text(encoding="utf-8"))
+              if report.get("compliance_status") != "NOT_ASSESSED":
+                  raise SystemExit(f"Unexpected compliance status in {path.name}")
+          print(f"Validated {len(sboms)} platform inventories and license review reports.")
+          PY
