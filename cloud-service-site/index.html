@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KonamCAD is developing a cloud-accessible CAD service for AI-assisted 3D design through secure APIs and MCP-compatible tools.">
+  <meta name="theme-color" content="#062b70">
+  <title>KonamCAD Cloud — CAD, accessible through AI</title>
+  <style>
+    :root{color-scheme:dark;--navy:#061a3d;--blue:#0879e8;--cyan:#19d5f4;--ink:#edf5ff;--muted:#a9bad2;--panel:#0b2853;--line:rgba(190,218,255,.16);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,rgba(8,121,232,.22),transparent 38%),linear-gradient(180deg,#061a3d,#04132b 70%);color:var(--ink);line-height:1.6}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;letter-spacing:.02em}.brand img{width:38px;height:38px}.nav{display:flex;gap:24px;font-size:.92rem;color:var(--muted)}.nav a{text-decoration:none}.nav a:hover{color:white}
+    .hero{padding:104px 0 88px;max-width:850px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#8eeeff;font-size:.78rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}h1{font-size:clamp(3rem,8vw,6.1rem);line-height:.99;letter-spacing:-.065em;margin:25px 0 26px;max-width:850px}h1 span{background:linear-gradient(90deg,#fff 10%,#8eeeff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:clamp(1.1rem,2.2vw,1.35rem);color:#c4d5ec;max-width:720px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:700;border:1px solid var(--line)}.primary{background:linear-gradient(100deg,var(--blue),#0756b4);border-color:transparent}.secondary{color:#d6e7fa}.status{margin-top:28px;color:var(--muted);font-size:.9rem}
+    section{padding:66px 0;border-top:1px solid var(--line)}.kicker{color:#8eeeff;font-size:.75rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:12px 0 18px}.section-intro{max-width:720px;color:var(--muted);font-size:1.08rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}.card{background:linear-gradient(145deg,rgba(15,48,91,.86),rgba(7,29,61,.9));border:1px solid var(--line);border-radius:14px;padding:24px}.card .num{font-size:.78rem;color:var(--cyan);font-weight:800;letter-spacing:.1em}.card h3{margin:12px 0 8px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .callout{padding:30px;border:1px solid rgba(25,213,244,.25);border-radius:16px;background:linear-gradient(110deg,rgba(8,121,232,.16),rgba(25,213,244,.05));margin-top:28px}.callout p{color:#c3d5eb;margin:0}.foot{padding:34px 0 48px;color:var(--muted);font-size:.86rem}.footrow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.foot a{color:#d8e9ff}.legal{max-width:820px;margin-top:18px;font-size:.8rem}
+    @media(max-width:760px){.nav{gap:12px;font-size:.82rem}.hero{padding:76px 0 66px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.nav a:nth-child(2){display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="#top" aria-label="KonamCAD Cloud home">
+      <img src="https://raw.githubusercontent.com/Konam-Automation-Platform/konamcad/main/src/Gui/Icons/konamcad-symbol.svg" alt="">
+      <span>KonamCAD <span style="color:#19d5f4">Cloud</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#vision">Vision</a><a href="#platform">Platform</a><a href="#status">Status</a>
+    </nav>
+  </header>
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" style="border:0">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> A new way to work with CAD</div>
+        <h1>Describe the design.<br><span>Let AI work with CAD.</span></h1>
+        <p class="lead">KonamCAD is developing a cloud-accessible computer-aided design service that aims to make 3D modelling available through AI assistants, secure APIs and MCP-compatible tools.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Konam-Automation-Platform/konamcad">Explore the project</a>
+          <a class="btn secondary" href="#vision">See the vision</a>
+        </div>
+        <p class="status">In development · Not yet open to subscribers</p>
+      </section>
+      <section id="vision">
+        <div class="kicker">The vision</div>
+        <h2>CAD capabilities, available wherever you use AI.</h2>
+        <p class="section-intro">The goal is to let people describe a part, product or model in natural language and have an AI assistant coordinate CAD operations in a secure cloud environment—without requiring every user to manage a complex desktop workflow.</p>
+      </section>
+      <section id="platform">
+        <div class="kicker">Platform direction</div>
+        <h2>One service. Multiple ways to connect.</h2>
+        <p class="section-intro">The planned service is being shaped around a secure execution layer, clear user controls and integrations that can work across AI ecosystems.</p>
+        <div class="grid">
+          <article class="card"><div class="num">01 / ENGINE</div><h3>Cloud CAD execution</h3><p>Run CAD modelling jobs on managed compute, with isolated execution and controlled resource limits.</p></article>
+          <article class="card"><div class="num">02 / CONNECTIONS</div><h3>AI and developer access</h3><p>Planned API and MCP interfaces for compatible assistants and applications, including ChatGPT and Claude where supported.</p></article>
+          <article class="card"><div class="num">03 / OUTPUTS</div><h3>Useful design files</h3><p>Target common CAD deliverables and workflows, with job tracking and secure access to generated files.</p></article>
+        </div>
+        <div class="callout"><p><strong>Designed for responsible growth.</strong> The intended service will include authentication, per-user quotas, usage metering and subscription controls. Infrastructure choices will prioritize portability and cost discipline as the project develops.</p></div>
+      </section>
+      <section id="status">
+        <div class="kicker">Project status</div>
+        <h2>Building the foundation first.</h2>
+        <p class="section-intro">KonamCAD Cloud is a planned service, currently at the product-definition and infrastructure-planning stage. The cloud execution environment, public API, MCP integration, customer accounts and billing are not yet being offered as a production service.</p>
+        <div class="callout"><p>Follow the underlying KonamCAD project for development updates. This page will be updated as working capabilities are validated and made available.</p></div>
+        <div class="actions"><a class="btn primary" href="https://github.com/Konam-Automation-Platform/konamcad">Follow development on GitHub</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap foot">
+    <div class="footrow"><span>© 2026 KonamCAD project</span><a href="https://github.com/Konam-Automation-Platform/konamcad">Source repository</a></div>
+    <p class="legal">KonamCAD is an independent downstream project built on the FreeCAD open-source foundation. FreeCAD is the upstream project; KonamCAD is not the original FreeCAD project and is not endorsed by the FreeCAD maintainers. Upstream names, notices, licences and third-party rights remain applicable. This page describes a planned cloud service and does not represent an available commercial product.</p>
+  </footer>
+</body>
+</html>
