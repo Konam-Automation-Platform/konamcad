@@ -83,7 +83,9 @@ jobs:
             Windows) export OSFOLDER=windows ;;
             *) echo "Unsupported runner: ${RUNNER_OS}" >&2; exit 1 ;;
           esac
-          pixi run --locked bash "${OSFOLDER}/create_bundle.sh"
+          # Bundle scripts use paths relative to their own platform directory.
+          cd "${OSFOLDER}"
+          pixi run --locked bash create_bundle.sh
 
       - name: Record candidate package evidence
         shell: bash
