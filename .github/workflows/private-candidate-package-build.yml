@@ -109,6 +109,22 @@ jobs:
             done
           test -s candidate-evidence/package-sha256.txt
 
+      - name: Inspect candidate package contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${RUNNER_OS}" in
+            Linux) PACKAGE_FILE="$(find package/bundle/linux -maxdepth 1 -type f -name '*.AppImage' -print -quit)" ;;
+            macOS) PACKAGE_FILE="$(find package/bundle/osx -maxdepth 1 -type f -name '*.dmg' -print -quit)" ;;
+            Windows) PACKAGE_FILE="$(find package/bundle/windows -maxdepth 1 -type f -name '*.7z' -print -quit)" ;;
+          esac
+          test -n "${PACKAGE_FILE}"
+          pixi run python package/scripts/audit_candidate_package.py \
+            --package "${PACKAGE_FILE}" \
+            --output candidate-evidence/package-audit.json \
+            --source-commit "${GITHUB_SHA}" \
+            --target-platform "${TARGET_PLATFORM}"
+
       - name: Upload private workflow artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
