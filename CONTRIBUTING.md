@@ -39,7 +39,7 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 ## 3. Roles
 1. **Owner:** The project owner sets product direction, approves material scope, and controls the approval-gated actions listed in [AGENTS.md](AGENTS.md).
 2. **Contributor:** An authorised human or AI agent that investigates and implements an agreed change. Agents must preserve provenance and must never claim to be human authors.
-3. **Maintainer/reviewer:** An authorised agent or repository maintainer that reviews changes, verifies evidence, and merges eligible pull requests under the standing delegation in [AGENTS.md](AGENTS.md).
+3. **Maintainer/reviewer:** An authorised agent or repository maintainer that reviews changes, verifies evidence, and prepares pull requests for owner decision under the permission boundary in [AGENTS.md](AGENTS.md).
 4. **Administrator:** The owner or an explicitly authorised repository administrator who controls repository-level settings and access.
 
 
@@ -85,13 +85,10 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 8. Agents and maintainers SHALL NOT commit substantive changes directly to main. Use a topic branch and pull request so CI and review evidence are recorded.
 9. To discuss a proposed solution, Users MAY comment on the Pull Request in GitHub. Forum conversations regarding the solution SHOULD be discouraged and conversation redirected to the Pull Request or the related issue.
 10. To accept or reject a Pull Request, a Maintainer SHALL use GitHub's interface.
-11. An authorised agent MAY merge its own pull request after a separate review pass and successful required CI, provided the change remains within the owner's delegated scope and no approval-gated action is involved. The agent MUST NOT bypass branch protection or required checks.
+11. An authorised agent MAY create and update a pull request, perform a separate review pass, and report successful required CI. An agent MUST NOT merge a pull request unless the owner gives separate explicit approval for that specific merge. The agent MUST NOT bypass branch protection or required checks.
 
-12. Maintainers SHALL merge valid PRs from other Contributors rapidly.
-13. Maintainers MAY, at their discretion merge PRs that have not met all criteria to be considered valid to:
-    1. end fruitless discussions
-    2. capture toxic contributions in the historical record
-    3. engage with the Contributor on improving their contribution quality.
+12. Maintainers SHALL review valid PRs from other Contributors promptly and provide a clear recommendation. Under the approved BRANCH_AND_PR permission level, no agent or automated workflow may merge a PR without separate explicit owner approval for that specific PR, regardless of who authored it.
+13. A PR that does not meet the contribution criteria SHOULD be returned with specific changes requested or closed with a clear explanation. Any exceptional merge still requires separate explicit owner approval; this discretion does not override the BRANCH_AND_PR boundary.
 14. Maintainers SHALL NOT make value judgments on correct contributions.
 15. If a PR requires significant further work before merging, the PR SHOULD be moved to draft status.
 16. If a PR is complete, but should not be merged yet (for example, because it depends on another in-process PR), the "On hold" label SHOULD be applied.
@@ -102,7 +99,7 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 ## 7. Branches and Releases
 
 1. The project SHALL have one branch (“main”) that always holds the latest in-progress version and SHOULD always build.
-2. KonamCAD SHALL use short-lived topic branches for proposed changes and SHALL submit substantive changes through pull requests. Keep main buildable and avoid direct commits to main.
+2. KonamCAD SHALL use short-lived topic branches for proposed changes and SHALL submit substantive changes through pull requests. Agents MUST NOT merge to main under the approved BRANCH_AND_PR permission level unless the owner separately approves the specific merge. Keep main buildable and avoid direct commits to main.
 3. On the scheduled branch date, a Maintainer SHALL create `releases/FreeCAD-YY-N` from `main` in the FreeCAD application repository,
    then advance `main` to the next development version.
 4. For each stable or patch release in the series, a Maintainer SHALL tag the final version commit on that release branch.

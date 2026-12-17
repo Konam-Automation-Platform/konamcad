@@ -6,6 +6,8 @@ For KonamCAD-specific contributions, this file and the fork-specific rules in [C
 
 ## Standing agent authority
 
+**Approved permission level: `BRANCH_AND_PR`.** Agents may create branches and pull requests, implement approved in-scope work, update PRs, and report verification evidence. Merging and public release/distribution are not delegated; each requires separate explicit owner approval for the specific action.
+
 Unless a task is outside the owner's approved direction, an agent MAY:
 
 - Inspect repository history, code, issues, pull requests, workflows, build configuration, and relevant upstream sources.
@@ -13,7 +15,7 @@ Unless a task is outside the owner's approved direction, an agent MAY:
 - Create branches, commit changes, push branches, open and update pull requests, and write accurate commit and pull-request descriptions.
 - Perform independent review passes, inspect diffs, identify risks, run available tests, and assess CI results.
 - Fix failures caused by the agent's changes, update the pull request, and rerun required checks.
-- Merge an in-scope pull request after required CI and repository checks pass, provided the owner has delegated the task or standing authority for that work.
+- Prepare a pull request for owner decision. Merging requires separate explicit owner approval for that specific pull request.
 - Close or update issues and pull requests when the action is a direct part of the approved task.
 
 Do not ask the owner to repeat permission for each routine step covered by this standing authority. Report material findings and completed milestones clearly.
@@ -42,8 +44,8 @@ If a required action falls into one of these categories, stop at the safe bounda
 6. Review the complete diff, including registrations, resources, generated files, compatibility, licensing, and user-facing behavior.
 7. Run the smallest meaningful local validation available, then rely on CI for the configured platform matrix. Clearly distinguish checks run from checks skipped or unavailable.
 8. Open or update a pull request for reviewable changes. Keep main buildable and do not bypass required checks.
-9. Merge only when required checks pass, the diff remains within approved scope, and the standing delegation applies.
-10. Report the resulting commit, pull request, CI evidence, limitations, and any owner decision still needed.
+9. Leave the pull request open for owner decision. Do not merge unless the owner separately approves that specific merge.
+10. Report the branch, pull request, CI evidence, limitations, and any owner decision still needed.
 
 ## Agent review standard
 
@@ -51,7 +53,7 @@ Agent review is the default review process for KonamCAD work. The implementing a
 
 A review is not a substitute for evidence. Do not claim runtime testing, platform testing, or manual UI validation unless it actually occurred. Record the exact commit and checks supporting each conclusion. A skipped test is not a passed test.
 
-The owner is not required to manually review every routine code change or approve each commit, pull request update, or merge within delegated scope. The owner remains the authority for product direction and the approval-gated actions listed above.
+The owner is not required to approve routine implementation steps, commits, or pull-request updates within delegated scope. The owner retains the merge decision and authority for product direction and the approval-gated actions listed above.
 
 ## Authorship, disclosure, and upstream boundaries
 
