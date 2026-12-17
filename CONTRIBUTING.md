@@ -87,11 +87,8 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 10. To accept or reject a Pull Request, a Maintainer SHALL use GitHub's interface.
 11. An authorised agent MAY create and update a pull request, perform a separate review pass, and report successful required CI. An agent MUST NOT merge a pull request unless the owner gives separate explicit approval for that specific merge. The agent MUST NOT bypass branch protection or required checks.
 
-12. Maintainers SHALL merge valid PRs from other Contributors rapidly.
-13. Maintainers MAY, at their discretion merge PRs that have not met all criteria to be considered valid to:
-    1. end fruitless discussions
-    2. capture toxic contributions in the historical record
-    3. engage with the Contributor on improving their contribution quality.
+12. Maintainers SHALL review valid PRs from other Contributors promptly and provide a clear recommendation. Under the approved BRANCH_AND_PR permission level, no agent or automated workflow may merge a PR without separate explicit owner approval for that specific PR, regardless of who authored it.
+13. A PR that does not meet the contribution criteria SHOULD be returned with specific changes requested or closed with a clear explanation. Any exceptional merge still requires separate explicit owner approval; this discretion does not override the BRANCH_AND_PR boundary.
 14. Maintainers SHALL NOT make value judgments on correct contributions.
 15. If a PR requires significant further work before merging, the PR SHOULD be moved to draft status.
 16. If a PR is complete, but should not be merged yet (for example, because it depends on another in-process PR), the "On hold" label SHOULD be applied.
