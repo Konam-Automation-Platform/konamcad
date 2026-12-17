@@ -6,6 +6,8 @@ For KonamCAD-specific contributions, this file and the fork-specific rules in [C
 
 ## Standing agent authority
 
+**Approved permission level: `BRANCH_AND_PR`.** Agents may create branches and pull requests, implement approved in-scope work, update PRs, and report verification evidence. Merging and public release/distribution are not delegated; each requires separate explicit owner approval for the specific action.
+
 Unless a task is outside the owner's approved direction, an agent MAY:
 
 - Inspect repository history, code, issues, pull requests, workflows, build configuration, and relevant upstream sources.
